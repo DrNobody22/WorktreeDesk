@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-server/
+.worktree-desk/
+artifacts/
+*.app/
+.DS_Store
+runtime/
+output/
+tmp/

@@ -1,0 +1,89 @@
+.desk-context-menu {
+  position: fixed;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow: hidden;
+  padding: 5px;
+  border: 1px solid #d7e1d1;
+  border-radius: 9px;
+  background: #fffefa;
+  box-shadow: 0 12px 38px #223f2e24, 0 2px 8px #223f2e10;
+  color: #344d42;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  overscroll-behavior: contain;
+  outline: none;
+}
+.desk-context-menu-title {
+  flex-shrink: 0;
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid #edf0e5;
+  margin: 0 3px 4px;
+  color: #819173;
+  font-size: 10px;
+  font-weight: 550;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.desk-context-menu-items {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd9c1 transparent;
+}
+.desk-context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #385344;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.desk-context-menu-item:hover:not(:disabled),
+.desk-context-menu-item:focus:not(:disabled) {
+  background: #eaf2e4;
+  color: #2e613e;
+  outline: none;
+}
+.desk-context-menu-item:focus-visible:not(:disabled) {
+  box-shadow: inset 0 0 0 1px #a4bd96;
+  outline: none;
+}
+.desk-context-menu-item:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  color: #9aa58f;
+}
+.desk-context-menu-icon {
+  width: 17px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: currentColor;
+}
+.desk-context-menu-icon svg { width: 16px; height: 16px; }
+.desk-context-menu-copy { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.desk-context-menu-label { line-height: 1.55; overflow-wrap: anywhere; }
+.desk-context-menu-reason { color: #9ba68f; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.desk-context-menu-separator { height: 1px; background: #e8eddf; margin: 5px 7px; flex-shrink: 0; }
+@media (max-width: 480px) {
+  .desk-context-menu-item { min-height: 39px; }
+}
