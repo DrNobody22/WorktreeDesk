@@ -12,14 +12,23 @@ export class GitError extends Error {
   constructor(message: string, public exitCode = 1) { super(message); this.name = 'GitError'; }
 }
 interface GitResult { stdout: Buffer; stderr: Buffer; code: number; }
+function gitExecutable(): string {
+  const selected = process.env.WORKTREE_DESK_GIT_EXECUTABLE;
+  if (selected === undefined) return 'git';
+  if (!selected || selected.length > 4096 || /[\x00-\x1f\x7f-\x9f]/.test(selected) || !path.isAbsolute(selected)) {
+    throw new GitError('检测到的 Git 路径无效，请重新检测 Git 后再试。');
+  }
+  return selected;
+}
 async function git(cwd: string, args: string[], opts: { write?: boolean; allowed?: number[]; identity?: { name: string; email: string } } = {}): Promise<GitResult> {
+  const executable = gitExecutable();
   const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith('GIT_')));
   Object.assign(env, { GIT_TERMINAL_PROMPT: '0', GIT_PAGER: 'cat', GIT_LITERAL_PATHSPECS: '1', LC_ALL: 'en_US.UTF-8' });
   if (!opts.write) env.GIT_OPTIONAL_LOCKS = '0';
   const prefixes = ['-c', 'color.ui=false', '-c', 'core.quotepath=false'];
   if (opts.identity) prefixes.push('-c', `user.name=${opts.identity.name}`, '-c', `user.email=${opts.identity.email}`);
   return new Promise((resolve, reject) => {
-    const child = spawn('git', [...prefixes, ...args], { cwd, env, shell: false, stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn(executable, [...prefixes, ...args], { cwd, env, shell: false, stdio: ['ignore', 'pipe', 'pipe'] });
     const stdout: Buffer[] = [], stderr: Buffer[] = [];
     let bytes = 0, failure: Error | undefined;
     const stop = (error: Error) => { if (failure) return; failure = error; child.kill('SIGTERM'); const hard = setTimeout(() => child.kill('SIGKILL'), 1500); hard.unref(); };

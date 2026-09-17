@@ -57,7 +57,7 @@ try {
   run('/usr/bin/xcrun',['swiftc','-O','-D','WORKTREE_DESK_STANDALONE','-target','arm64-apple-macos13.0','-module-cache-path',cache,
     '-F',path.dirname(engine),'-framework','Cocoa','-framework','FlutterMacOS','-framework','UniformTypeIdentifiers',
     '-Xlinker','-rpath','-Xlinker','@executable_path/../Frameworks',
-    path.join(project,'native','Host.swift'),path.join(project,'macos','Runner','AppDelegate.swift'),path.join(project,'macos','Runner','MainFlutterWindow.swift'),
+    path.join(project,'native','Host.swift'),path.join(project,'macos','Runner','AppDelegate.swift'),path.join(project,'macos','Runner','GitSupport.swift'),path.join(project,'macos','Runner','MainFlutterWindow.swift'),
     '-o',path.join(contents,'MacOS','WorktreeDesk')]);
   await fs.cp(path.join(root,'dist-server'),path.join(backend,'dist-server'),{recursive:true});
   await fs.copyFile(path.join(root,'scripts','flutter-backend.mjs'),path.join(backend,'scripts','flutter-backend.mjs'));

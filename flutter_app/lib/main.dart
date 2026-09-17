@@ -6,6 +6,7 @@ import 'appearance.dart';
 import 'appearance_panel.dart';
 import 'desk_api.dart';
 import 'dialogs.dart';
+import 'git_setup.dart';
 import 'inspector.dart';
 import 'mind_map.dart';
 
@@ -52,7 +53,10 @@ class WorktreeDeskApp extends StatelessWidget {
         waitDuration: Duration(milliseconds: 550),
       ),
     ),
-    home: const DeskHome(),
+    home: GitSetupGate(
+      builder: (gitExecutable) =>
+          DeskHome(api: DeskApi(gitExecutable: gitExecutable)),
+    ),
   );
 }
 

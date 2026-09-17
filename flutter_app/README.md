@@ -6,6 +6,7 @@ Flutter 原生桌面界面，复用已有 Node/Git 服务的仓库身份检查�
 
 双击项目根目录的 **Worktree Desk Flutter.app**。应用内置 Flutter 引擎、已编译的 Dart 界面和 Node 环境，可移到“应用程序”目录。当前构建面向 Apple 芯片 Mac，最低 macOS 13；采用本机签名，尚未做面向其他 Mac 分发的 Apple 公证。
 
+- 启动时检测 Git（2.31+）；缺少 Git 时可点击“安装 Git”打开 Apple 官方安装窗口，完成后自动继续。下载和系统确认需由用户完成；检测本身不会触发安装弹窗。
 - 左侧选择或添加本地 Git 仓库；新添加的仓库默认只读。
 - 中间脑图支持拖拽、缩放、自动排列、右键菜单、磁吸和布局保存。
 - 点击工作树查看暂存／未暂存差异；在启用管理后，创建、暂存、提交、快进合并和移除都需先预览并确认。
@@ -40,7 +41,7 @@ npm run mac:build
 npm run mac:release
 ```
 
-该命令在临时目录构建空白分享版，校验签名，用包内 Node 实际启动后台，检查仓库列表为空和安全退出，然后生成 `output/releases/v2.0.0/WorktreeDesk-2.0.0-macOS-arm64.zip`、安装说明和 SHA-256 文件。它不会替换根目录现有 App。上传方式见 [分享步骤](../docs/SHARING.md)。
+该命令在临时目录构建空白分享版，校验签名，用包内 Node 实际启动后台，检查仓库列表为空和安全退出，然后生成 `output/releases/v2.1.0/WorktreeDesk-2.1.0-macOS-arm64.zip`、安装说明和 SHA-256 文件。它不会替换根目录现有 App。上传方式见 [分享步骤](../docs/SHARING.md)。
 
 检查源码：
 
@@ -48,6 +49,7 @@ npm run mac:release
 npm run typecheck
 npm run mac:analyze
 npm run mac:test
+npm run mac:test-native
 npm run build
 npm test
 ```
@@ -61,7 +63,9 @@ npm test
 - `lib/inspector.dart`：文件及差异浏览。
 - `lib/dialogs.dart`：Git 操作表单、预览和明确确认。
 - `lib/appearance.dart`、`lib/appearance_panel.dart`：外观数据与编辑。
-- `lib/desk_api.dart`：本地服务生命周期及会话请求。
+- `lib/desk_api.dart`：本地服务生命周期及会话请求，将检测到的 Git 路径传给后台。
+- `lib/git_setup.dart`：首次 Git 检测、安装引导、自动重检及进入主界面。
+- `macos/Runner/GitSupport.swift`：无弹窗的真实 Git 探测和 Apple 安装请求；`mac:test-native` 用模拟状态测试，不会安装系统工具。
 - `macos/Runner/`、`native/Host.swift`：AppKit 宿主、目录选择、PDF 保存和退出桥接。
 - `../scripts/flutter-backend.mjs`：独立服务入口和首次设置导入。
 - `../scripts/build-flutter-mac.mjs`：可重复的本机发布构建。

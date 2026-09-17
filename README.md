@@ -12,9 +12,9 @@ Flutter 源码、构建说明和验收信息见 [flutter_app/README.md](flutter_
 
 ## 下载与分享
 
-- **直接运行**：在 [Releases](https://github.com/DrNobody22/WorktreeDesk/releases) 下载 `WorktreeDesk-2.0.0-macOS-arm64.zip`。适用于 Apple 芯片 Mac、macOS 13+；安装方法见 [Mac 安装说明](docs/MAC_INSTALL.md)。已包含 Flutter 与 Node，使用 Git 功能需要本机已安装 Git。
+- **直接运行**：在 [Releases](https://github.com/DrNobody22/WorktreeDesk/releases) 下载 `WorktreeDesk-2.1.0-macOS-arm64.zip`。适用于 Apple 芯片 Mac、macOS 13+；安装方法见 [Mac 安装说明](docs/MAC_INSTALL.md)。已包含 Flutter、Node 和本地服务；启动时自动检测 Git，未安装时提供 Apple 官方安装入口，完成后自动继续。
 - **源码**：使用 GitHub Desktop 克隆本仓库，后续通过 Fetch / Pull 更新；也可以下载 Release 的源码 ZIP。
-- **打包分享**：在装好构建环境后执行 `npm run mac:release`，输出位于 `output/releases/v2.0.0/`。分享版不带个人仓库配置，App ZIP 作为 Release 附件上传。
+- **打包分享**：在装好构建环境后执行 `npm run mac:release`，输出位于 `output/releases/v2.1.0/`。分享版不带个人仓库配置，App ZIP 作为 Release 附件上传。
 
 完整操作见 [GitHub Desktop 分享步骤](docs/SHARING.md)。私有仓库的接收方需要先接受协作者邀请。源码同步不会自动更新已安装 App。
 

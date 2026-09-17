@@ -9,6 +9,7 @@ import UniformTypeIdentifiers
 class AppDelegate: FlutterAppDelegate, NSWindowDelegate {
   private var nativeChannel: FlutterMethodChannel?
   private var waitingForQuit = false
+  private let gitSupport = GitSupport()
 
   func connectNativeBridge(to controller: FlutterViewController) {
     let channel = FlutterMethodChannel(name: "worktree_desk/native", binaryMessenger: controller.engine.binaryMessenger)
@@ -16,6 +17,16 @@ class AppDelegate: FlutterAppDelegate, NSWindowDelegate {
     channel.setMethodCallHandler { [weak self] call, result in
       guard let self = self else { return result(FlutterError(code: "closed", message: "应用正在退出", details: nil)) }
       switch call.method {
+      case "checkGit":
+        DispatchQueue.global(qos: .userInitiated).async {
+          let readiness = self.gitSupport.check()
+          DispatchQueue.main.async { result(readiness.dictionary) }
+        }
+      case "installGit":
+        DispatchQueue.global(qos: .userInitiated).async {
+          let installation = self.gitSupport.requestInstallation()
+          DispatchQueue.main.async { result(installation.dictionary) }
+        }
       case "getPaths":
         let resources = Bundle.main.resourceURL!.appendingPathComponent("backend", isDirectory: true)
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]

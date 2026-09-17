@@ -1,6 +1,6 @@
 {
   "name": "worktree-desk",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,7 +13,8 @@
     "mac:build": "node scripts/build-flutter-mac.mjs",
     "mac:test": "node scripts/flutter.mjs test",
     "mac:analyze": "node scripts/flutter.mjs analyze",
-    "mac:release": "node scripts/release-flutter-mac.mjs"
+    "mac:release": "node scripts/release-flutter-mac.mjs",
+    "mac:test-native": "node scripts/test-native-git.mjs"
   },
   "dependencies": {
     "@xyflow/react": "^12.8.5",
