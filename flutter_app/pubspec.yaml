@@ -1,0 +1,16 @@
+name: worktree_desk
+description: Worktree Desk 原生 macOS 工作树管理应用
+publish_to: none
+version: 2.0.0+1
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true

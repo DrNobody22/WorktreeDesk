@@ -44,7 +44,7 @@ async function claim() {
 try {
   await claim();
   const app = await createApp({ dataDir, staticDir: path.join(root, 'dist'), instanceId,
-    initialRepo: process.env.WORKTREE_DESK_INITIAL_REPO === undefined ? '/Users/louis/Documents/AIIOT' : process.env.WORKTREE_DESK_INITIAL_REPO || null,
+    initialRepo: process.env.WORKTREE_DESK_INITIAL_REPO || null,
     onQuit: async () => { await clean(); process.exit(0); }
   });
   const base = Number(process.env.WORKTREE_DESK_PORT || 43127);

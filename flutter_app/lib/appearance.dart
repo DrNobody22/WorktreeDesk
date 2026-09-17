@@ -1,0 +1,107 @@
+import 'package:flutter/material.dart';
+
+/// Display preferences shared with the existing local service.
+const Map<String, dynamic> defaultAppearance = {
+  'canvasBackground': '#f6f7f1',
+  'chromeBackground': '#e7ede2',
+  'nodeBackground': '#fffefa',
+  'repositoryBackground': '#edf2e7',
+  'nodeBorderColor': '#a0b399',
+  'nodeShape': 'rounded',
+  'edgeColor': '#78916f',
+  'edgeType': 'bezier',
+  'edgePattern': 'solid',
+  'edgeWidth': 1.5,
+  'titleColor': '#233d3b',
+  'branchColor': '#31594a',
+  'pathColor': '#51664f',
+  'commitColor': '#566751',
+  'countColor': '#3f5e4b',
+  'labelColor': '#56654d',
+  'statusColor': '#3e654e',
+  'snapEnabled': false,
+  'gridSize': 20,
+};
+
+final Map<String, Map<String, dynamic>> appearancePresets = {
+  '柔和绿': {...defaultAppearance},
+  '经典浅色': {
+    ...defaultAppearance,
+    'canvasBackground': '#f1f3f5',
+    'chromeBackground': '#dfe5eb',
+    'nodeBackground': '#ffffff',
+    'repositoryBackground': '#e9eef5',
+    'nodeBorderColor': '#8797a8',
+    'edgeColor': '#6b7f95',
+    'edgeType': 'smoothstep',
+    'titleColor': '#202b38',
+    'branchColor': '#275d8a',
+    'pathColor': '#536170',
+    'commitColor': '#515d6c',
+    'countColor': '#344658',
+    'labelColor': '#536170',
+    'statusColor': '#3e6650',
+  },
+  'GitHub 简洁': {
+    ...defaultAppearance,
+    'canvasBackground': '#f6f8fa',
+    'chromeBackground': '#e1e6ed',
+    'nodeBackground': '#ffffff',
+    'repositoryBackground': '#eef2f6',
+    'nodeBorderColor': '#8c959f',
+    'nodeShape': 'square',
+    'edgeColor': '#6e7781',
+    'edgeType': 'straight',
+    'edgeWidth': 1,
+    'titleColor': '#1f2328',
+    'branchColor': '#0969da',
+    'pathColor': '#59636e',
+    'commitColor': '#59636e',
+    'countColor': '#1f2328',
+    'labelColor': '#59636e',
+    'statusColor': '#1a7f37',
+  },
+  'Nord 深色': {
+    ...defaultAppearance,
+    'canvasBackground': '#2e3440',
+    'chromeBackground': '#434c5e',
+    'nodeBackground': '#3b4252',
+    'repositoryBackground': '#434c5e',
+    'nodeBorderColor': '#7e90a8',
+    'edgeColor': '#88c0d0',
+    'edgeType': 'bezier',
+    'edgeWidth': 2,
+    'titleColor': '#eceff4',
+    'branchColor': '#a9d3d2',
+    'pathColor': '#d8dee9',
+    'commitColor': '#c5d8e8',
+    'countColor': '#ebcb8b',
+    'labelColor': '#d8dee9',
+    'statusColor': '#b7d19f',
+  },
+  'Solarized 暖色': {
+    ...defaultAppearance,
+    'canvasBackground': '#fdf6e3',
+    'chromeBackground': '#eee8d5',
+    'nodeBackground': '#fffdf5',
+    'repositoryBackground': '#eee8d5',
+    'nodeBorderColor': '#9b8b65',
+    'edgeColor': '#7c744f',
+    'edgeType': 'smoothstep',
+    'titleColor': '#073642',
+    'branchColor': '#006c75',
+    'pathColor': '#536970',
+    'commitColor': '#536970',
+    'countColor': '#075f77',
+    'labelColor': '#536970',
+    'statusColor': '#526500',
+  },
+};
+
+Color deskColor(dynamic value) {
+  if (value is Color) return value;
+  final hex = value?.toString().replaceFirst('#', '') ?? '';
+  final parsed = int.tryParse(hex, radix: 16);
+  if (parsed == null || hex.length != 6) return const Color(0xff233d3b);
+  return Color(0xff000000 | parsed);
+}

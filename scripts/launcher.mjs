@@ -61,13 +61,33 @@ async function withStartupLock(config, action) {
   const ownerName = `owner-${nonce}.json`;
   const ownerPath = path.join(config.lockPath, ownerName);
   const deadline = Date.now() + config.lockTimeout;
+  async function releaseOwnedLock() {
+    const owner = await readJSON(ownerPath);
+    if (owner?.nonce !== nonce || owner.pid !== process.pid) return;
+    try {
+      await unlink(ownerPath);
+      await rmdir(config.lockPath);
+    } catch (error) {
+      // Only remove our nonce; an absent or newly occupied directory is safe.
+      if (!['ENOENT', 'ENOTEMPTY'].includes(error.code)) throw error;
+    }
+  }
   while (true) {
     try {
       await mkdir(config.lockPath, { mode: 0o700 });
       await writeFile(ownerPath, JSON.stringify({ pid: process.pid, nonce }), { mode: 0o600, flag: 'wx' });
-      break;
+      const published = await readdir(config.lockPath);
+      if (published.length === 1 && published[0] === ownerName) break;
+      // A delayed cleaner may have removed our empty directory, after which
+      // another contender recreated it. Do not act with competing markers.
+      await releaseOwnedLock();
     } catch (error) {
-      if (error.code !== 'EEXIST') throw error;
+      if (error.code === 'ENOENT') {
+        // mkdir and publishing the owner are separate filesystem operations.
+        // Retry a removed directory; no action has run without a valid marker.
+        await releaseOwnedLock();
+      } else if (error.code !== 'EEXIST') throw error;
+      else {
       const names = await readdir(config.lockPath).catch(() => []);
       const oldName = names.length === 1 && /^owner-[a-f0-9-]{36}\.json$/.test(names[0]) ? names[0] : null;
       const oldPath = oldName ? path.join(config.lockPath, oldName) : null;
@@ -82,20 +102,14 @@ async function withStartupLock(config, action) {
         } catch (cleanupError) {
           if (!['ENOENT', 'ENOTEMPTY'].includes(cleanupError.code)) throw cleanupError;
         }
-        continue;
       }
-      if (Date.now() > deadline) throw new Error('另一次启动或退出仍在进行，请稍后重试。');
-      await delay(150);
+      }
     }
+    if (Date.now() > deadline) throw new Error('另一次启动或退出仍在进行，请稍后重试。');
+    await delay(150);
   }
   try { return await action(); }
-  finally {
-    const owner = await readJSON(ownerPath);
-    if (owner?.nonce === nonce) {
-      await unlink(ownerPath);
-      await rmdir(config.lockPath);
-    }
-  }
+  finally { await releaseOwnedLock(); }
 }
 
 export async function start(config = configuration()) {
